@@ -1,0 +1,20 @@
+
+name: Prevent Staging Merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  prevent-staging-merge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check source branch
+        run: |
+          if [[ "${{ github.head_ref }}" == "staging" ]]; then
+            echo "::error::Merging staging into another branch is not allowed."
+            exit 1
+          fi
+
+          echo "Merge allowed."
